@@ -1,0 +1,1015 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Milan Lawn — Where Souls Meet</title>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400;1,700&family=Cormorant+Garamond:wght@300;400;500;600&family=Nunito+Sans:wght@300;400;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+  <style>
+    :root {
+      --maroon: #6B1A1A;
+      --maroon-dark: #4A0E0E;
+      --gold: #C9973A;
+      --gold-light: #E8C47A;
+      --gold-pale: #F5E6C8;
+      --cream: #FDF8F0;
+      --rose: #D4848A;
+      --text-dark: #2C1810;
+      --text-mid: #5A3A2A;
+      --text-light: #8B6050;
+      --white: #FFFFFF;
+    }
+
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    body {
+      font-family: 'Nunito Sans', sans-serif;
+      background: var(--cream);
+      color: var(--text-dark);
+      overflow-x: hidden;
+    }
+
+    /* ── ORNAMENT SVG ── */
+    .ornament {
+      display: block;
+      width: 120px;
+      height: 12px;
+      margin: 0 auto;
+      opacity: 0.6;
+    }
+
+    /* ── NAVBAR ── */
+    nav {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      z-index: 999;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 1rem 2.5rem;
+      background: rgba(107, 26, 26, 0.97);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid rgba(201,151,58,0.3);
+      transition: all 0.3s;
+    }
+    nav.scrolled { padding: 0.6rem 2.5rem; box-shadow: 0 4px 30px rgba(0,0,0,0.3); }
+
+    .nav-logo {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.6rem;
+      font-weight: 700;
+      color: var(--gold-light);
+      letter-spacing: 1px;
+      text-decoration: none;
+    }
+    .nav-logo span { color: var(--white); font-style: italic; font-weight: 400; font-size: 1rem; display: block; line-height: 1; }
+
+    .nav-links { display: flex; align-items: center; gap: 1rem; }
+    .nav-links a.btn-login {
+      background: transparent;
+      border: 1.5px solid var(--gold-light);
+      color: var(--gold-light);
+      padding: 0.45rem 1.3rem;
+      border-radius: 2px;
+      font-family: 'Nunito Sans', sans-serif;
+      font-size: 0.85rem;
+      font-weight: 600;
+      letter-spacing: 1px;
+      text-decoration: none;
+      transition: all 0.25s;
+    }
+    .nav-links a.btn-login:hover { background: var(--gold-light); color: var(--maroon-dark); }
+    .nav-links a.btn-join {
+      background: var(--gold);
+      border: none;
+      color: var(--white);
+      padding: 0.5rem 1.5rem;
+      border-radius: 2px;
+      font-family: 'Nunito Sans', sans-serif;
+      font-size: 0.85rem;
+      font-weight: 700;
+      letter-spacing: 1px;
+      text-decoration: none;
+      transition: all 0.25s;
+    }
+    .nav-links a.btn-join:hover { background: var(--gold-light); color: var(--maroon-dark); transform: translateY(-1px); }
+
+    .hamburger { display: none; background: none; border: none; cursor: pointer; flex-direction: column; gap: 5px; }
+    .hamburger span { display: block; width: 24px; height: 2px; background: var(--gold-light); border-radius: 2px; transition: 0.3s; }
+
+    /* ── HERO ── */
+    .hero {
+      min-height: 100vh;
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      background: linear-gradient(135deg, var(--maroon-dark) 0%, var(--maroon) 50%, #8B2020 100%);
+    }
+
+    .hero-pattern {
+      position: absolute;
+      inset: 0;
+      background-image:
+        radial-gradient(circle at 20% 20%, rgba(201,151,58,0.08) 0%, transparent 50%),
+        radial-gradient(circle at 80% 80%, rgba(201,151,58,0.06) 0%, transparent 50%);
+    }
+
+    /* Animated mandala rings */
+    .mandala {
+      position: absolute;
+      right: -100px;
+      top: 50%;
+      transform: translateY(-50%);
+      width: 600px;
+      height: 600px;
+      opacity: 0.07;
+      animation: rotateSlow 40s linear infinite;
+    }
+    @keyframes rotateSlow { from { transform: translateY(-50%) rotate(0deg); } to { transform: translateY(-50%) rotate(360deg); } }
+
+    .hero-content {
+      position: relative;
+      z-index: 2;
+      text-align: center;
+      padding: 2rem;
+      animation: fadeUp 1s ease forwards;
+    }
+    @keyframes fadeUp { from { opacity:0; transform: translateY(30px); } to { opacity:1; transform: translateY(0); } }
+
+    .hero-tagline {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(0.9rem, 2vw, 1rem);
+      color: var(--gold-light);
+      letter-spacing: 4px;
+      text-transform: uppercase;
+      margin-bottom: 1rem;
+    }
+    .hero-title {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(2.8rem, 7vw, 5.5rem);
+      font-weight: 900;
+      color: var(--white);
+      line-height: 1.1;
+      margin-bottom: 0.5rem;
+    }
+    .hero-title span { color: var(--gold-light); font-style: italic; }
+    .hero-subtitle {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(1.2rem, 3vw, 1.8rem);
+      color: rgba(255,255,255,0.75);
+      margin-bottom: 2rem;
+      font-style: italic;
+      font-weight: 300;
+    }
+    .hero-divider {
+      width: 80px;
+      height: 2px;
+      background: linear-gradient(to right, transparent, var(--gold), transparent);
+      margin: 1.5rem auto;
+    }
+
+    .hero-ctas { display: flex; gap: 1rem; justify-content: center; flex-wrap: wrap; margin-top: 2rem; }
+    .cta-primary {
+      background: var(--gold);
+      color: var(--white);
+      border: none;
+      padding: 1rem 2.5rem;
+      font-family: 'Nunito Sans', sans-serif;
+      font-weight: 700;
+      font-size: 0.9rem;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      text-decoration: none;
+      border-radius: 2px;
+      transition: all 0.3s;
+      display: inline-block;
+      position: relative;
+      overflow: hidden;
+    }
+    .cta-primary::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: rgba(255,255,255,0.1);
+      transform: scaleX(0);
+      transform-origin: left;
+      transition: transform 0.3s;
+    }
+    .cta-primary:hover::before { transform: scaleX(1); }
+    .cta-primary:hover { transform: translateY(-2px); box-shadow: 0 10px 30px rgba(201,151,58,0.4); }
+
+    .cta-secondary {
+      background: transparent;
+      color: var(--white);
+      border: 1.5px solid rgba(255,255,255,0.5);
+      padding: 1rem 2.5rem;
+      font-family: 'Nunito Sans', sans-serif;
+      font-weight: 600;
+      font-size: 0.9rem;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      text-decoration: none;
+      border-radius: 2px;
+      transition: all 0.3s;
+      display: inline-block;
+    }
+    .cta-secondary:hover { background: rgba(255,255,255,0.1); border-color: var(--gold-light); color: var(--gold-light); transform: translateY(-2px); }
+
+    .hero-stats {
+      display: flex;
+      gap: 3rem;
+      justify-content: center;
+      margin-top: 3.5rem;
+      flex-wrap: wrap;
+    }
+    .stat { text-align: center; }
+    .stat-num {
+      font-family: 'Playfair Display', serif;
+      font-size: 2.2rem;
+      font-weight: 700;
+      color: var(--gold-light);
+      line-height: 1;
+    }
+    .stat-label {
+      font-size: 0.72rem;
+      color: rgba(255,255,255,0.6);
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      margin-top: 0.3rem;
+    }
+    .stat-divider { width: 1px; background: rgba(255,255,255,0.2); align-self: stretch; margin: 0.5rem 0; }
+
+    /* ── SCROLL INDICATOR ── */
+    .scroll-indicator {
+      position: absolute;
+      bottom: 2rem;
+      left: 50%;
+      transform: translateX(-50%);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 0.5rem;
+      color: rgba(255,255,255,0.4);
+      font-size: 0.7rem;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      animation: bounce 2s infinite;
+    }
+    @keyframes bounce { 0%,100%{transform:translateX(-50%) translateY(0)} 50%{transform:translateX(-50%) translateY(8px)} }
+    .scroll-indicator i { font-size: 1rem; }
+
+    /* ── SECTION COMMON ── */
+    section { padding: 6rem 1.5rem; }
+    .section-label {
+      font-family: 'Nunito Sans', sans-serif;
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 4px;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 0.75rem;
+      display: block;
+    }
+    .section-title {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(2rem, 5vw, 3rem);
+      font-weight: 700;
+      color: var(--maroon-dark);
+      line-height: 1.2;
+    }
+    .section-title em { font-style: italic; color: var(--gold); }
+    .section-desc {
+      font-size: 1rem;
+      color: var(--text-light);
+      line-height: 1.8;
+      max-width: 520px;
+    }
+    .gold-line {
+      width: 50px;
+      height: 3px;
+      background: var(--gold);
+      margin: 1.2rem 0;
+    }
+
+    /* ── FEATURES ── */
+    .features { background: var(--white); }
+    .features-inner { max-width: 1200px; margin: 0 auto; }
+    .features-header { text-align: center; margin-bottom: 4rem; }
+    .features-header .gold-line { margin: 1.2rem auto; }
+
+    .features-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 2rem;
+    }
+    .feature-card {
+      background: var(--cream);
+      border: 1px solid rgba(201,151,58,0.15);
+      border-radius: 4px;
+      padding: 2.5rem 2rem;
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+      transition: all 0.35s;
+    }
+    .feature-card::before {
+      content: '';
+      position: absolute;
+      top: 0; left: 0; right: 0;
+      height: 3px;
+      background: linear-gradient(to right, var(--maroon), var(--gold));
+      transform: scaleX(0);
+      transition: transform 0.35s;
+    }
+    .feature-card:hover { transform: translateY(-8px); box-shadow: 0 20px 50px rgba(107,26,26,0.1); }
+    .feature-card:hover::before { transform: scaleX(1); }
+    .feature-icon {
+      width: 70px;
+      height: 70px;
+      background: linear-gradient(135deg, var(--maroon), #9B2A2A);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin: 0 auto 1.5rem;
+      font-size: 1.6rem;
+      color: var(--gold-light);
+      transition: transform 0.35s;
+    }
+    .feature-card:hover .feature-icon { transform: scale(1.1) rotate(5deg); }
+    .feature-title {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.3rem;
+      color: var(--maroon-dark);
+      margin-bottom: 0.75rem;
+    }
+    .feature-text { font-size: 0.9rem; color: var(--text-light); line-height: 1.7; }
+
+    /* ── BROWSE ── */
+    .browse { background: linear-gradient(135deg, var(--maroon-dark) 0%, var(--maroon) 100%); }
+    .browse-inner { max-width: 1200px; margin: 0 auto; }
+    .browse-header { text-align: center; margin-bottom: 3.5rem; }
+    .browse-header .section-title { color: var(--white); }
+    .browse-header .section-label { color: var(--gold-light); }
+    .browse-header .gold-line { margin: 1.2rem auto; }
+
+    .browse-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 1.5rem;
+    }
+    .browse-card {
+      background: rgba(255,255,255,0.06);
+      border: 1px solid rgba(201,151,58,0.25);
+      border-radius: 4px;
+      padding: 2rem;
+      transition: all 0.3s;
+    }
+    .browse-card:hover { background: rgba(255,255,255,0.1); border-color: var(--gold); transform: translateY(-4px); }
+    .browse-card h3 {
+      font-family: 'Playfair Display', serif;
+      color: var(--gold-light);
+      font-size: 1.1rem;
+      margin-bottom: 1rem;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      padding-bottom: 0.75rem;
+      border-bottom: 1px solid rgba(201,151,58,0.2);
+    }
+    .browse-tags { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-bottom: 1.5rem; }
+    .tag {
+      background: rgba(201,151,58,0.15);
+      color: rgba(255,255,255,0.8);
+      padding: 0.35rem 0.9rem;
+      border-radius: 2px;
+      font-size: 0.8rem;
+      cursor: pointer;
+      transition: all 0.2s;
+      text-decoration: none;
+      border: 1px solid transparent;
+    }
+    .tag:hover { background: var(--gold); color: var(--white); border-color: var(--gold); }
+    .browse-card .btn-more {
+      display: inline-block;
+      background: transparent;
+      border: 1px solid var(--gold-light);
+      color: var(--gold-light);
+      padding: 0.5rem 1.3rem;
+      font-size: 0.78rem;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      text-decoration: none;
+      border-radius: 2px;
+      transition: all 0.25s;
+    }
+    .browse-card .btn-more:hover { background: var(--gold); border-color: var(--gold); color: var(--white); }
+
+    /* ── BLOG ── */
+    .blog { background: var(--cream); }
+    .blog-inner { max-width: 1200px; margin: 0 auto; }
+    .blog-header { text-align: center; margin-bottom: 3.5rem; }
+    .blog-header .gold-line { margin: 1.2rem auto; }
+
+    .blog-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 2rem;
+    }
+    .blog-card {
+      background: var(--white);
+      border-radius: 4px;
+      overflow: hidden;
+      border: 1px solid rgba(201,151,58,0.1);
+      transition: all 0.35s;
+    }
+    .blog-card:hover { transform: translateY(-8px); box-shadow: 0 25px 60px rgba(107,26,26,0.12); }
+    .blog-img-wrap { position: relative; overflow: hidden; height: 200px; }
+    .blog-img-wrap img {
+      width: 100%; height: 100%;
+      object-fit: cover;
+      transition: transform 0.5s;
+    }
+    .blog-card:hover .blog-img-wrap img { transform: scale(1.08); }
+    .blog-img-wrap .blog-cat {
+      position: absolute;
+      top: 1rem; left: 1rem;
+      background: var(--maroon);
+      color: var(--gold-light);
+      padding: 0.3rem 0.8rem;
+      font-size: 0.7rem;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      font-weight: 700;
+    }
+    .blog-body { padding: 1.5rem; }
+    .blog-title {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.15rem;
+      color: var(--maroon-dark);
+      margin-bottom: 0.75rem;
+      line-height: 1.4;
+    }
+    .blog-text { font-size: 0.88rem; color: var(--text-light); line-height: 1.7; margin-bottom: 1rem; }
+    .blog-read {
+      font-size: 0.8rem;
+      font-weight: 700;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      color: var(--gold);
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      transition: gap 0.2s;
+    }
+    .blog-read:hover { gap: 0.8rem; }
+
+    /* ── TRUST ── */
+    .trust { background: var(--white); }
+    .trust-inner { max-width: 1100px; margin: 0 auto; }
+    .trust-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 4rem;
+      align-items: center;
+    }
+    .trust-text .section-desc { max-width: 100%; }
+    .trust-badges { display: flex; flex-wrap: wrap; gap: 1rem; margin-top: 2rem; }
+    .badge {
+      display: flex;
+      align-items: center;
+      gap: 0.6rem;
+      background: var(--cream);
+      border: 1px solid rgba(201,151,58,0.2);
+      padding: 0.8rem 1.2rem;
+      border-radius: 4px;
+      font-size: 0.82rem;
+      color: var(--text-mid);
+      font-weight: 600;
+    }
+    .badge i { color: var(--gold); font-size: 1.1rem; }
+
+    .trust-img-side { position: relative; }
+    .trust-main-img {
+      width: 100%;
+      border-radius: 4px;
+      box-shadow: 0 30px 80px rgba(107,26,26,0.15);
+    }
+    .trust-accent {
+      position: absolute;
+      bottom: -20px;
+      left: -20px;
+      width: 120px;
+      height: 120px;
+      background: var(--gold);
+      border-radius: 4px;
+      z-index: -1;
+    }
+
+    /* ── DATING TIPS ── */
+    .tips { background: var(--cream); }
+    .tips-inner { max-width: 1200px; margin: 0 auto; }
+    .tips-header { text-align: center; margin-bottom: 3.5rem; }
+    .tips-header .gold-line { margin: 1.2rem auto; }
+
+    .tips-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 1.5rem;
+    }
+    .tip-card {
+      background: var(--white);
+      border-radius: 4px;
+      overflow: hidden;
+      border: 1px solid rgba(201,151,58,0.12);
+      position: relative;
+      transition: all 0.35s;
+    }
+    .tip-card:hover { transform: translateY(-6px); box-shadow: 0 20px 50px rgba(107,26,26,0.1); }
+    .tip-num {
+      position: absolute;
+      top: 1rem; right: 1rem;
+      font-family: 'Playfair Display', serif;
+      font-size: 3.5rem;
+      font-weight: 900;
+      color: rgba(107,26,26,0.06);
+      line-height: 1;
+    }
+    .tip-img { width: 100%; height: 180px; object-fit: cover; }
+    .tip-body { padding: 1.5rem; }
+    .tip-label {
+      font-family: 'Nunito Sans', sans-serif;
+      font-size: 0.7rem;
+      font-weight: 700;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      color: var(--gold);
+      display: block;
+      margin-bottom: 0.5rem;
+    }
+    .tip-title {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.1rem;
+      color: var(--maroon-dark);
+      margin-bottom: 0.75rem;
+    }
+    .tip-text { font-size: 0.85rem; color: var(--text-light); line-height: 1.7; }
+
+    /* ── ABOUT BAND ── */
+    .about-band {
+      background: linear-gradient(135deg, var(--maroon) 0%, var(--maroon-dark) 100%);
+      padding: 5rem 1.5rem;
+      position: relative;
+      overflow: hidden;
+    }
+    .about-band::before {
+      content: '';
+      position: absolute;
+      top: -50%;
+      right: -10%;
+      width: 500px;
+      height: 500px;
+      border-radius: 50%;
+      border: 80px solid rgba(201,151,58,0.04);
+    }
+    .about-inner { max-width: 900px; margin: 0 auto; text-align: center; position: relative; }
+    .about-inner .section-label { color: var(--gold-light); }
+    .about-inner .section-title { color: var(--white); }
+    .about-inner .gold-line { margin: 1.2rem auto; }
+    .about-inner p { color: rgba(255,255,255,0.75); line-height: 1.9; font-size: 1rem; margin-top: 1.5rem; }
+    .about-inner p span { color: var(--gold-light); font-weight: 700; }
+
+    /* ── FOOTER ── */
+    footer {
+      background: var(--maroon-dark);
+      padding: 5rem 1.5rem 0;
+    }
+    .footer-inner { max-width: 1200px; margin: 0 auto; }
+    .footer-grid {
+      display: grid;
+      grid-template-columns: 2fr 1fr 1fr 1fr 1fr;
+      gap: 3rem;
+      padding-bottom: 4rem;
+      border-bottom: 1px solid rgba(201,151,58,0.15);
+    }
+    .footer-brand .nav-logo { font-size: 2rem; display: inline-block; margin-bottom: 1rem; }
+    .footer-brand p { font-size: 0.875rem; color: rgba(255,255,255,0.55); line-height: 1.8; margin-bottom: 1.5rem; }
+    .social-links { display: flex; gap: 0.75rem; }
+    .social-links a {
+      width: 38px; height: 38px;
+      border-radius: 50%;
+      border: 1px solid rgba(201,151,58,0.3);
+      display: flex; align-items: center; justify-content: center;
+      color: var(--gold-light);
+      font-size: 0.9rem;
+      transition: all 0.25s;
+      text-decoration: none;
+    }
+    .social-links a:hover { background: var(--gold); border-color: var(--gold); color: var(--white); }
+
+    .footer-col h5 {
+      font-family: 'Playfair Display', serif;
+      color: var(--gold-light);
+      font-size: 1rem;
+      margin-bottom: 1.5rem;
+      padding-bottom: 0.75rem;
+      border-bottom: 1px solid rgba(201,151,58,0.2);
+    }
+    .footer-col ul { list-style: none; }
+    .footer-col ul li { margin-bottom: 0.75rem; }
+    .footer-col ul li a {
+      color: rgba(255,255,255,0.55);
+      text-decoration: none;
+      font-size: 0.875rem;
+      transition: color 0.2s;
+    }
+    .footer-col ul li a:hover { color: var(--gold-light); }
+
+    .footer-bottom {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 1.5rem 0;
+      font-size: 0.8rem;
+      color: rgba(255,255,255,0.35);
+      flex-wrap: wrap;
+      gap: 1rem;
+    }
+    .footer-bottom a { color: rgba(255,255,255,0.35); text-decoration: none; }
+    .footer-bottom a:hover { color: var(--gold-light); }
+
+    /* ── RESPONSIVE ── */
+    @media (max-width: 900px) {
+      .trust-grid { grid-template-columns: 1fr; }
+      .trust-img-side { display: none; }
+      .footer-grid { grid-template-columns: 1fr 1fr; }
+    }
+    @media (max-width: 600px) {
+      nav { padding: 1rem 1.2rem; }
+      .nav-links { display: none; flex-direction: column; position: absolute; top: 100%; left: 0; right: 0; background: var(--maroon-dark); padding: 1.5rem; gap: 1rem; border-top: 1px solid rgba(201,151,58,0.2); }
+      .nav-links.open { display: flex; }
+      .hamburger { display: flex; }
+      .hero-stats { gap: 1.5rem; }
+      .stat-divider { display: none; }
+      .footer-grid { grid-template-columns: 1fr; }
+      .features-grid, .browse-grid, .blog-grid, .tips-grid { grid-template-columns: 1fr; }
+      section { padding: 4rem 1rem; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- NAVBAR -->
+  <nav id="navbar">
+    <a href="index.html" class="nav-logo">
+      Milan<em>Lawn</em>
+    </a>
+    <button class="hamburger" onclick="toggleMenu()" aria-label="Menu">
+      <span></span><span></span><span></span>
+    </button>
+    <div class="nav-links" id="navLinks">
+      <a href="login.html" class="btn-login">LOG IN</a>
+      <a href="join.html" class="btn-join">JOIN FREE</a>
+    </div>
+  </nav>
+
+  <!-- HERO -->
+  <section class="hero">
+    <div class="hero-pattern"></div>
+    <!-- Mandala SVG -->
+    <svg class="mandala" viewBox="0 0 400 400" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <circle cx="200" cy="200" r="190" stroke="#C9973A" stroke-width="1"/>
+      <circle cx="200" cy="200" r="160" stroke="#C9973A" stroke-width="0.5"/>
+      <circle cx="200" cy="200" r="130" stroke="#C9973A" stroke-width="1"/>
+      <circle cx="200" cy="200" r="100" stroke="#C9973A" stroke-width="0.5"/>
+      <circle cx="200" cy="200" r="70" stroke="#C9973A" stroke-width="1"/>
+      <circle cx="200" cy="200" r="40" stroke="#C9973A" stroke-width="0.5"/>
+      <line x1="200" y1="10" x2="200" y2="390" stroke="#C9973A" stroke-width="0.3"/>
+      <line x1="10" y1="200" x2="390" y2="200" stroke="#C9973A" stroke-width="0.3"/>
+      <line x1="62" y1="62" x2="338" y2="338" stroke="#C9973A" stroke-width="0.3"/>
+      <line x1="338" y1="62" x2="62" y2="338" stroke="#C9973A" stroke-width="0.3"/>
+      <polygon points="200,20 220,180 200,380 180,180" fill="#C9973A" opacity="0.3"/>
+      <polygon points="20,200 180,220 380,200 180,180" fill="#C9973A" opacity="0.3"/>
+    </svg>
+
+    <div class="hero-content">
+      <span class="hero-tagline">✦ Trusted Matrimonial Services Since 1997 ✦</span>
+      <h1 class="hero-title">Where <span>Souls</span><br>Find Their Home</h1>
+      <p class="hero-subtitle">A journey to your perfect match begins here</p>
+      <div class="hero-divider"></div>
+      <div class="hero-ctas">
+        <a href="join.html" class="cta-primary">Begin Your Journey</a>
+        <a href="login.html" class="cta-secondary">Sign In</a>
+      </div>
+      <div class="hero-stats">
+        <div class="stat">
+          <div class="stat-num">5M+</div>
+          <div class="stat-label">Members</div>
+        </div>
+        <div class="stat-divider"></div>
+        <div class="stat">
+          <div class="stat-num">80%</div>
+          <div class="stat-label">Educated</div>
+        </div>
+        <div class="stat-divider"></div>
+        <div class="stat">
+          <div class="stat-num">25+</div>
+          <div class="stat-label">Years</div>
+        </div>
+        <div class="stat-divider"></div>
+        <div class="stat">
+          <div class="stat-num">50+</div>
+          <div class="stat-label">Countries</div>
+        </div>
+      </div>
+    </div>
+    <div class="scroll-indicator">
+      <span>Scroll</span>
+      <i class="fa-solid fa-chevron-down"></i>
+    </div>
+  </section>
+
+  <!-- FEATURES -->
+  <section class="features">
+    <div class="features-inner">
+      <div class="features-header">
+        <span class="section-label">Why Choose Us</span>
+        <h2 class="section-title">Matchmaking <em>Refined</em></h2>
+        <div class="gold-line"></div>
+        <p class="section-desc" style="margin:0 auto; text-align:center;">We blend tradition with technology to create meaningful connections that last a lifetime.</p>
+      </div>
+      <div class="features-grid">
+        <div class="feature-card">
+          <div class="feature-icon"><i class="fa-solid fa-users"></i></div>
+          <h3 class="feature-title">Millions of Profiles</h3>
+          <p class="feature-text">Millions of serious singles register to find their life partner. Every profile is verified for authenticity and genuine intent.</p>
+        </div>
+        <div class="feature-card">
+          <div class="feature-icon"><i class="fa-solid fa-graduation-cap"></i></div>
+          <h3 class="feature-title">Highly Educated</h3>
+          <p class="feature-text">80% of our members are highly educated professionals and successful individuals across diverse fields worldwide.</p>
+        </div>
+        <div class="feature-card">
+          <div class="feature-icon"><i class="fa-solid fa-brain"></i></div>
+          <h3 class="feature-title">Smart Matching</h3>
+          <p class="feature-text">Our AI-powered algorithm suggests matches based on location, education, lifestyle preferences, and compatibility scores.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- BROWSE -->
+  <section class="browse">
+    <div class="browse-inner">
+      <div class="browse-header">
+        <span class="section-label">Discover</span>
+        <h2 class="section-title">Browse Matrimonial <em style="color:var(--gold-light)">Profiles</em></h2>
+        <div class="gold-line"></div>
+      </div>
+      <div class="browse-grid">
+        <div class="browse-card">
+          <h3><i class="fa-solid fa-map-location-dot" style="margin-right:0.5rem"></i>By State</h3>
+          <div class="browse-tags">
+            <a href="#" class="tag">California</a>
+            <a href="#" class="tag">Texas</a>
+            <a href="#" class="tag">New York</a>
+            <a href="#" class="tag">New Jersey</a>
+            <a href="#" class="tag">Virginia</a>
+            <a href="#" class="tag">Georgia</a>
+            <a href="#" class="tag">Michigan</a>
+            <a href="#" class="tag">Florida</a>
+            <a href="#" class="tag">Pennsylvania</a>
+          </div>
+          <a href="#" class="btn-more">View All States</a>
+        </div>
+        <div class="browse-card">
+          <h3><i class="fa-solid fa-globe" style="margin-right:0.5rem"></i>International</h3>
+          <div class="browse-tags">
+            <a href="#" class="tag">United States</a>
+            <a href="#" class="tag">Canada</a>
+            <a href="#" class="tag">United Kingdom</a>
+            <a href="#" class="tag">Australia</a>
+            <a href="#" class="tag">India</a>
+            <a href="#" class="tag">UAE</a>
+            <a href="#" class="tag">Pakistan</a>
+            <a href="#" class="tag">France</a>
+            <a href="#" class="tag">Switzerland</a>
+          </div>
+          <a href="#" class="btn-more">View All Countries</a>
+        </div>
+        <div class="browse-card">
+          <h3><i class="fa-solid fa-om" style="margin-right:0.5rem"></i>By Religion</h3>
+          <div class="browse-tags">
+            <a href="#" class="tag">Hindu</a>
+            <a href="#" class="tag">Muslim</a>
+            <a href="#" class="tag">Christian</a>
+            <a href="#" class="tag">Sikh</a>
+            <a href="#" class="tag">Buddhist</a>
+            <a href="#" class="tag">Jain</a>
+          </div>
+          <a href="#" class="btn-more">View All Religions</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- BLOG -->
+  <section class="blog">
+    <div class="blog-inner">
+      <div class="blog-header">
+        <span class="section-label">Insights</span>
+        <h2 class="section-title">Love, Life & <em>Relationships</em></h2>
+        <div class="gold-line"></div>
+      </div>
+      <div class="blog-grid">
+        <div class="blog-card">
+          <div class="blog-img-wrap">
+            <img src="img/blog_404.jpg" alt="Relationship Advice" onerror="this.style.background='linear-gradient(135deg,#6B1A1A,#9B2A2A)';this.removeAttribute('src')">
+            <span class="blog-cat">Relationships</span>
+          </div>
+          <div class="blog-body">
+            <h3 class="blog-title">Expert Relationship Advice for the Modern Age</h3>
+            <p class="blog-text">Our experts share insights on relationships, marriage, and finding love in the digital world. Build the love life you deserve.</p>
+            <a href="#" class="blog-read">Read More <i class="fa-solid fa-arrow-right"></i></a>
+          </div>
+        </div>
+        <div class="blog-card">
+          <div class="blog-img-wrap">
+            <img src="img/arlington_sm.jpg" alt="Find Someone Near You" onerror="this.style.background='linear-gradient(135deg,#8B2020,#C9973A)';this.removeAttribute('src')">
+            <span class="blog-cat">Local Matches</span>
+          </div>
+          <div class="blog-body">
+            <h3 class="blog-title">Find Your Soulmate Nearby — Love Is Closer Than You Think</h3>
+            <p class="blog-text">Connect with compatible partners in your city or region who share your values and vision for a meaningful future together.</p>
+            <a href="#" class="blog-read">Read More <i class="fa-solid fa-arrow-right"></i></a>
+          </div>
+        </div>
+        <div class="blog-card">
+          <div class="blog-img-wrap">
+            <img src="img/How-To-Make-A-Great-Matrimo.jpg" alt="Great Profile" onerror="this.style.background='linear-gradient(135deg,#4A0E0E,#6B1A1A)';this.removeAttribute('src')">
+            <span class="blog-cat">Profile Tips</span>
+          </div>
+          <div class="blog-body">
+            <h3 class="blog-title">How to Craft a Matrimonial Profile That Stands Out</h3>
+            <p class="blog-text">Honesty, clarity, and authenticity are key. Learn how to present your best self and attract the right person to your profile.</p>
+            <a href="#" class="blog-read">Read More <i class="fa-solid fa-arrow-right"></i></a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- TRUST -->
+  <section class="trust">
+    <div class="trust-inner">
+      <div class="trust-grid">
+        <div class="trust-text">
+          <span class="section-label">Our Community</span>
+          <h2 class="section-title">Professional <em>Singles</em> You Can Trust</h2>
+          <div class="gold-line"></div>
+          <p class="section-desc">Our members span all religions, cultures, and age groups — primarily professionals aged 27–60 seeking genuine, long-lasting relationships. Every profile is manually verified.</p>
+          <div class="trust-badges">
+            <div class="badge"><i class="fa-solid fa-shield-halved"></i> Phone Verified</div>
+            <div class="badge"><i class="fa-solid fa-envelope-circle-check"></i> Email Verified</div>
+            <div class="badge"><i class="fa-solid fa-lock"></i> SSL Secured</div>
+            <div class="badge"><i class="fa-solid fa-user-check"></i> Manual Review</div>
+          </div>
+        </div>
+        <div class="trust-img-side">
+          <div class="trust-accent"></div>
+          <img src="img/shield-icon-v3.png" alt="Trusted Platform" class="trust-main-img" onerror="this.style.display='none'">
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- DATING TIPS -->
+  <section class="tips">
+    <div class="tips-inner">
+      <div class="tips-header">
+        <span class="section-label">Before Your First Date</span>
+        <h2 class="section-title">Must-Read <em>Dating Tips</em></h2>
+        <div class="gold-line"></div>
+      </div>
+      <div class="tips-grid">
+        <div class="tip-card">
+          <span class="tip-num">01</span>
+          <img src="img/dating_101_lrg.jpg" alt="Tip 1" class="tip-img" onerror="this.style.background='linear-gradient(135deg,#6B1A1A,#C9973A)';this.removeAttribute('src')">
+          <div class="tip-body">
+            <span class="tip-label">Tip 101</span>
+            <h3 class="tip-title">Put the Phone Away</h3>
+            <p class="tip-text">Nothing signals disrespect like answering every call on a date. Power down completely and give your undivided attention.</p>
+          </div>
+        </div>
+        <div class="tip-card">
+          <span class="tip-num">02</span>
+          <img src="img/dating_102_lrg.jpg" alt="Tip 2" class="tip-img" onerror="this.style.background='linear-gradient(135deg,#8B2020,#C9973A)';this.removeAttribute('src')">
+          <div class="tip-body">
+            <span class="tip-label">Tip 102</span>
+            <h3 class="tip-title">Be Present, Be You</h3>
+            <p class="tip-text">Authenticity is magnetic. Show up as yourself — your passions, your dreams, your sense of humour included.</p>
+          </div>
+        </div>
+        <div class="tip-card">
+          <span class="tip-num">03</span>
+          <img src="img/dating_103_lrg.jpg" alt="Tip 3" class="tip-img" onerror="this.style.background='linear-gradient(135deg,#4A0E0E,#8B2020)';this.removeAttribute('src')">
+          <div class="tip-body">
+            <span class="tip-label">Tip 103</span>
+            <h3 class="tip-title">Listen More, Talk Less</h3>
+            <p class="tip-text">The best impression comes from genuine curiosity. Ask thoughtful questions and truly listen to the answers.</p>
+          </div>
+        </div>
+        <div class="tip-card">
+          <span class="tip-num">04</span>
+          <img src="img/dating_104_lrg.jpg" alt="Tip 4" class="tip-img" onerror="this.style.background='linear-gradient(135deg,#6B1A1A,#9B2A2A)';this.removeAttribute('src')">
+          <div class="tip-body">
+            <span class="tip-label">Tip 104</span>
+            <h3 class="tip-title">Choose the Right Setting</h3>
+            <p class="tip-text">Pick a venue that's comfortable for both. Quiet enough to talk, interesting enough to spark conversation naturally.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ABOUT BAND -->
+  <section class="about-band">
+    <div class="about-inner">
+      <span class="section-label">Our Story</span>
+      <h2 class="section-title">The Best Online Matrimony Platform</h2>
+      <div class="gold-line"></div>
+      <p><span>Milan Lawn</span> has been making memorable connections for over 25 years. What began as matchmaking for family and friends in upstate New York became one of the world's leading matrimonial platforms. Millions of members have found their perfect match through our portal. Our commitment is simple — help you find someone special for a lasting relationship. We are proud to welcome you to our network.</p>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer>
+    <div class="footer-inner">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <a href="index.html" class="nav-logo">Milan<em style="display:inline;font-size:1rem">Lawn</em></a>
+          <p>A registered and trademarked international matchmaking company for serious singles globally. All profiles are manually verified with phone verification for your safety.</p>
+          <div class="social-links">
+            <a href="#" aria-label="Facebook"><i class="fa-brands fa-facebook-f"></i></a>
+            <a href="#" aria-label="Instagram"><i class="fa-brands fa-instagram"></i></a>
+            <a href="#" aria-label="Twitter"><i class="fa-brands fa-twitter"></i></a>
+          </div>
+        </div>
+        <div class="footer-col">
+          <h5>Need Help?</h5>
+          <ul>
+            <li><a href="login.html">Member Login</a></li>
+            <li><a href="#">Milan Lawn 101</a></li>
+            <li><a href="join.html">Sign Up</a></li>
+            <li><a href="#">Member Support</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h5>Company</h5>
+          <ul>
+            <li><a href="#">About Us</a></li>
+            <li><a href="#">Blog</a></li>
+            <li><a href="#">Helpful Tips</a></li>
+            <li><a href="#">Submit Story</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h5>Privacy & You</h5>
+          <ul>
+            <li><a href="#">Terms of Use</a></li>
+            <li><a href="#">Privacy Policy</a></li>
+            <li><a href="#">Contact Us</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h5>More</h5>
+          <ul>
+            <li><a href="#">Top Cities</a></li>
+            <li><a href="#">Parent Involved</a></li>
+            <li><a href="#">Cozy Weddings</a></li>
+            <li><a href="#">Site Map</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>© 1997–2025 Milan Lawn. All rights reserved. <a href="#">SHADI® is a registered trademark.</a></span>
+        <span><a href="#">Privacy</a> · <a href="#">Terms</a> · <a href="#">Contact</a></span>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    // Sticky nav
+    window.addEventListener('scroll', () => {
+      document.getElementById('navbar').classList.toggle('scrolled', window.scrollY > 50);
+    });
+    // Mobile menu
+    function toggleMenu() {
+      document.getElementById('navLinks').classList.toggle('open');
+    }
+  </script>
+</body>
+</html>

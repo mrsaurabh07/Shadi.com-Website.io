@@ -1,0 +1,100 @@
+body{
+    overflow-x: hidden;
+}
+.upar{
+    transform: translateY(-480px);
+    margin-left: 20px;
+}
+.middle{
+    transform: translateY(-480px);
+    margin-left: 400px;
+}
+.middle a:hover{
+    background-color: maroon;
+}
+.right{
+    transform: translateY(-560px);
+    margin-left: 905px;
+}
+.right a:hover{
+    background-color: red;
+}
+.up{
+    transform: translateY(-250px);
+    margin-left: 400px;
+}
+.side{
+    transform: translateY(-335px);
+    margin-left: 510px;
+    color: whitesmoke;
+    font-family: 'Courier New', Courier, monospace;
+    font-weight: bold;
+}
+.one{
+    height: 50px;
+    margin-top: -317px;
+}
+.arrange{
+    text-align: justify;
+}
+.pbks li a{
+    text-decoration: none;
+}
+.my{
+    box-shadow: 4px 4px blueviolet;
+}
+.rr a:hover{
+    background-color: rgba(128, 128, 128, 0.477);
+
+}
+.kuch{
+    background-color: #f8f8f8;
+}
+.kuch a:hover{
+    color: red;
+}
+.kuch a{
+    text-decoration: none;
+}
+.tenge{
+    font-family: "Edu AU VIC WA NT Arrows", cursive;
+}
+.tenge:hover{
+    color: rgba(255, 0, 0, 0.679);
+}
+.csk{
+    background-color: #f3f3f3;
+}
+.rcb li a{
+    text-decoration: none;
+}
+.rcb li a{
+    font-weight: bold;
+    color: grey;
+}
+.rcb li a:hover{
+    color: rgba(255, 0, 0, 0.462);
+}
+.top{
+    transform: translateY(-60px);
+}
+.srh{
+    transform: translateY(-59px);
+}
+.srh a{
+    box-shadow: 4px 4px blueviolet;
+}
+.srh a:hover{
+    background-color: pink;
+}
+.kkr button:hover{
+    background-color: red;
+}
+.cs a{
+    transform: translateY(-35px);
+    box-shadow: 4px 4px blueviolet;
+}
+.ds a{
+    transform: translateY(-75px);
+    box-shadow: 4px 4px blueviolet;
+}
